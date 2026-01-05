@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sanskar Kumar • Firefighter Car Project</title>
+  <meta name="description" content="Sanskar Kumar's website for accessing firefighter car code, circuit diagram and information.">
+  
+  <style>
+    :root {
+      --primary: #ff4500; /* Orange-red for firefighter theme */
+      --primary-dark: #cc3700;
+      --text: #1a1a1a;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: white;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #eee;
+      z-index: 1000;
+      transition: all 0.3s;
+    }
+
+    header.scrolled {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #fff0e6 0%, #ffe6cc 100%);
+      padding: 0 1rem;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 5.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      margin-bottom: 1.2rem;
+    }
+
+    .highlight {
+      color: var(--primary);
+    }
+
+    .subtitle {
+      font-size: 1.4rem;
+      color: var(--gray);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.2rem;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.25s;
+      box-shadow: 0 6px 20px rgba(255,69,0,0.25);
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255,69,0,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    section {
+      padding: 10rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 3.2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    h3 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .info-section {
+      max-width: 900px;
+      margin: 0 auto 4rem;
+      text-align: left;
+    }
+
+    .circuit-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .circuit-item {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .circuit-item:hover {
+      transform: translateY(-10px);
+    }
+
+    .circuit-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .circuit-item p {
+      padding: 1rem;
+      text-align: center;
+      font-weight: 600;
+      background: #f8f9fa;
+      margin: 0;
+    }
+
+    .code-block {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 1.5rem;
+      overflow-x: auto;
+      font-family: monospace;
+      font-size: 0.95rem;
+      margin: 2rem 0;
+      border: 1px solid #eee;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    footer {
+      background: var(--text);
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      h1 { font-size: 3.8rem; }
+      h2 { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <nav>
+    <a href="#" class="logo">Sanskar Kumar</a>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#info">Information</a></li>
+      <li><a href="#circuit">Circuit Diagram</a></li>
+      <li><a href="#code">Code</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="hero">
+  <div class="hero-content">
+    <h1>Hi, I'm <span class="highlight">Sanskar Kumar</span></h1>
+    <p class="subtitle">
+      Developer & Robotics Enthusiast • Sharing my Firefighter Car project — code, circuit diagrams & full details
+    </p>
+    
+    <div style="margin-top: 2rem;">
+      <a href="#circuit" class="btn">View Circuit</a>
+      <a href="#code" class="btn btn-outline" style="margin-left:1.5rem">Access Code</a>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <h2>Firefighter Car Information</h2>
+  <div class="info-section">
+    <p>
+      The Firefighter Car is an autonomous robotic vehicle that detects flames using IR sensors, avoids obstacles with an ultrasonic sensor, moves toward the fire, and extinguishes it using a water pump + servo-controlled nozzle.
+    </p>
+    <h3>Key Components:</h3>
+    <ul>
+      <li>Arduino Uno (brain of the robot)</li>
+      <li>3× Flame sensors (IR)</li>
+      <li>HC-SR04 Ultrasonic sensor (obstacle detection)</li>
+      <li>L298N or similar motor driver</li>
+      <li>DC motors + chassis</li>
+      <li>Servo motor (for nozzle direction)</li>
+      <li>5V Water pump</li>
+      <li>Power supply (batteries/adapter)</li>
+    </ul>
+  </div>
+</section>
+
+<section id="circuit" style="background:#f8f9fa;">
+  <h2>Circuit Diagrams</h2>
+  <div class="info-section" style="text-align:center;">
+    <p>Here are clear wiring diagrams for the typical Arduino-based Firefighter Robot Car setup. Follow the connections carefully — most projects use similar pinouts.</p>
+  </div>
+  
+  <div class="circuit-gallery">
+    <div class="circuit-item">
+      <img src="https://cdn.shopify.com/s/files/1/0300/6424/6919/files/Circuit-Diagram-for-Fire-Fighting-Robot.jpg?v=1673849533" alt="Detailed Fire Fighting Robot Circuit Diagram">
+      <p>Complete Wiring Diagram (QuartzComponents)</p>
+    </div>
+    
+    <div class="circuit-item">
+      <img src="https://abacasstorageaccnt.blob.core.windows.net/cirkit/2929ef76-9f54-44b7-bcf6-9c4a597ebc6f.png" alt="Arduino Fire Fighting Robot Schematic">
+      <p>Arduino + Flame Sensors + Pump Setup</p>
+    </div>
+    
+    <div class="circuit-item">
+      <img src="https://europe1.discourse-cdn.com/arduino/original/4X/6/c/a/6ca5751c10889cd73f7e185c10dd017c809b4bc7.jpeg" alt="Firefighter Car Circuit from Arduino Forum">
+      <p>Practical Build Circuit (Arduino Forum)</p>
+    </div>
+  </div>
+  
+  <div class="info-section" style="margin-top:4rem;">
+    <h3>Tips for Building:</h3>
+    <ul>
+      <li>Use L298N for motor control (pins usually 9,10,11,12)</li>
+      <li>Flame sensors → Analog pins (A0-A2)</li>
+      <li>Servo → Pin 6 or 9</li>
+      <li>Water pump → Digital pin with transistor/relay if >5V</li>
+      <li>Always add diodes across motor/pump for protection</li>
+    </ul>
+  </div>
+</section>
+
+<section id="code">
+  <h2>Firefighter Car Arduino Code</h2>
+  <div class="info-section">
+    <p>Sample code for your Firefighter Car (adjust pins as per your wiring):</p>
+    <div class="code-block">
+      <pre>
+// Firefighter Robot Car Code - Sample Arduino Sketch
+
+#include &lt;Servo.h&gt;
+
+// Pin definitions (adjust as needed)
+#define LEFT_FLAME A0
+#define CENTER_FLAME A1
+#define RIGHT_FLAME A2
+#define ULTRASONIC_TRIG 7
+#define ULTRASONIC_ECHO 8
+#define MOTOR_LEFT_FWD 9
+#define MOTOR_LEFT_BWD 10
+#define MOTOR_RIGHT_FWD 11
+#define MOTOR_RIGHT_BWD 12
+#define PUMP 13
+#define FAN_SERVO 6
+
+Servo fanServo;
+
+void setup() {
+  pinMode(LEFT_FLAME, INPUT);
+  pinMode(CENTER_FLAME, INPUT);
+  pinMode(RIGHT_FLAME, INPUT);
+  pinMode(ULTRASONIC_TRIG, OUTPUT);
+  pinMode(ULTRASONIC_ECHO, INPUT);
+  pinMode(MOTOR_LEFT_FWD, OUTPUT);
+  pinMode(MOTOR_LEFT_BWD, OUTPUT);
+  pinMode(MOTOR_RIGHT_FWD, OUTPUT);
+  pinMode(MOTOR_RIGHT_BWD, OUTPUT);
+  pinMode(PUMP, OUTPUT);
+  fanServo.attach(FAN_SERVO);
+  fanServo.write(90); // Center
+  Serial.begin(9600);
+}
+
+void loop() {
+  int left = analogRead(LEFT_FLAME);
+  int center = analogRead(CENTER_FLAME);
+  int right = analogRead(RIGHT_FLAME);
+  
+  long distance = getDistance();
+  
+  if (distance < 20) { // Obstacle too close
+    stopMotors();
+    return;
+  }
+  
+  if (center < 500) { // Fire detected in front
+    stopMotors();
+    extinguishFire();
+  } else if (left < 500) {
+    turnLeft();
+  } else if (right < 500) {
+    turnRight();
+  } else {
+    moveForward();
+  }
+}
+
+// Functions remain the same as before...
+// (getDistance, moveForward, turnLeft, turnRight, stopMotors, extinguishFire)
+      </pre>
+    </div>
+    <a href="data:text/plain;charset=utf-8,// Your code here..." download="firefighter_car.ino" class="btn">Download Code (.ino)</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <p>© 2026 Sanskar Kumar — Contact: sanskar@example.com • Built for sharing robotics knowledge</p>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
